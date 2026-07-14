@@ -261,4 +261,208 @@ document.addEventListener("DOMContentLoaded", () => {
       applyLanguage(nextLang);
     });
   }
+
+  const snakeToggleEl = document.getElementById("snake-toggle");
+  if (snakeToggleEl) {
+    snakeToggleEl.addEventListener("click", toggleSnakeGame);
+  }
 });
+
+const SNAKE_CELL_PX = 22;
+const SNAKE_TICK_MS = 110;
+const SNAKE_COLOR = "#1fa98a";
+const SNAKE_HEAD_COLOR = "#14181c";
+const SNAKE_FOOD_COLOR = "#f2a93b";
+
+let snakeState = null;
+
+function startSnakeGame() {
+  const overlay = document.getElementById("snake-overlay");
+  const canvas = document.getElementById("snake-canvas");
+  const scoreEl = document.getElementById("snake-score");
+  const toggleBtn = document.getElementById("snake-toggle");
+  const gameOverEl = document.getElementById("snake-gameover");
+  if (!overlay || !canvas || !scoreEl || !toggleBtn || !gameOverEl) return;
+
+  overlay.classList.remove("hidden");
+  gameOverEl.classList.add("hidden");
+  document.body.style.overflow = "hidden";
+
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  const cols = Math.floor(canvas.width / SNAKE_CELL_PX);
+  const rows = Math.floor(canvas.height / SNAKE_CELL_PX);
+  const ctx = canvas.getContext("2d");
+
+  const startX = Math.floor(cols / 2);
+  const startY = Math.floor(rows / 2);
+
+  snakeState = {
+    cols,
+    rows,
+    snake: [
+      { x: startX, y: startY },
+      { x: startX - 1, y: startY },
+      { x: startX - 2, y: startY },
+    ],
+    direction: { x: 1, y: 0 },
+    nextDirection: { x: 1, y: 0 },
+    food: null,
+    score: 0,
+    intervalId: null,
+    keydownHandler: null,
+  };
+
+  snakeState.food = placeSnakeFood(snakeState.snake, cols, rows);
+
+  snakeState.keydownHandler = (e) => {
+    const key = e.key;
+    const dir = snakeState.direction;
+    if (key === "ArrowUp" || key === "ArrowDown" || key === "ArrowLeft" || key === "ArrowRight") {
+      e.preventDefault();
+    }
+    if (key === "ArrowUp" && dir.y === 0) {
+      snakeState.nextDirection = { x: 0, y: -1 };
+    } else if (key === "ArrowDown" && dir.y === 0) {
+      snakeState.nextDirection = { x: 0, y: 1 };
+    } else if (key === "ArrowLeft" && dir.x === 0) {
+      snakeState.nextDirection = { x: -1, y: 0 };
+    } else if (key === "ArrowRight" && dir.x === 0) {
+      snakeState.nextDirection = { x: 1, y: 0 };
+    }
+  };
+  document.addEventListener("keydown", snakeState.keydownHandler);
+
+  snakeState.intervalId = setInterval(snakeTick, SNAKE_TICK_MS);
+
+  drawSnakeFrame(ctx);
+  scoreEl.textContent = "0";
+  toggleBtn.textContent = "Stop";
+  toggleBtn.classList.add("is-active");
+}
+
+function placeSnakeFood(snake, cols, rows) {
+  let food;
+  do {
+    food = {
+      x: Math.floor(Math.random() * cols),
+      y: Math.floor(Math.random() * rows),
+    };
+  } while (snake.some((seg) => seg.x === food.x && seg.y === food.y));
+  return food;
+}
+
+function snakeTick() {
+  if (!snakeState) return;
+
+  snakeState.direction = snakeState.nextDirection;
+  const head = snakeState.snake[0];
+  const newHead = {
+    x: head.x + snakeState.direction.x,
+    y: head.y + snakeState.direction.y,
+  };
+
+  const hitWall =
+    newHead.x < 0 ||
+    newHead.x >= snakeState.cols ||
+    newHead.y < 0 ||
+    newHead.y >= snakeState.rows;
+  const hitSelf = snakeState.snake.some(
+    (seg) => seg.x === newHead.x && seg.y === newHead.y
+  );
+
+  if (hitWall || hitSelf) {
+    gameOverSnake();
+    return;
+  }
+
+  snakeState.snake.unshift(newHead);
+
+  if (newHead.x === snakeState.food.x && newHead.y === snakeState.food.y) {
+    snakeState.score += 1;
+    const scoreEl = document.getElementById("snake-score");
+    if (scoreEl) scoreEl.textContent = String(snakeState.score);
+    snakeState.food = placeSnakeFood(snakeState.snake, snakeState.cols, snakeState.rows);
+  } else {
+    snakeState.snake.pop();
+  }
+
+  const canvas = document.getElementById("snake-canvas");
+  if (canvas) {
+    drawSnakeFrame(canvas.getContext("2d"));
+  }
+}
+
+function drawSnakeFrame(ctx) {
+  if (!snakeState) return;
+
+  ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);
+
+  ctx.fillStyle = SNAKE_FOOD_COLOR;
+  ctx.beginPath();
+  ctx.arc(
+    snakeState.food.x * SNAKE_CELL_PX + SNAKE_CELL_PX / 2,
+    snakeState.food.y * SNAKE_CELL_PX + SNAKE_CELL_PX / 2,
+    SNAKE_CELL_PX / 2 - 3,
+    0,
+    Math.PI * 2
+  );
+  ctx.fill();
+
+  snakeState.snake.forEach((seg, i) => {
+    const inset = i === 0 ? 1 : 2;
+    ctx.fillStyle = i === 0 ? SNAKE_HEAD_COLOR : SNAKE_COLOR;
+    ctx.fillRect(
+      seg.x * SNAKE_CELL_PX + inset,
+      seg.y * SNAKE_CELL_PX + inset,
+      SNAKE_CELL_PX - inset * 2,
+      SNAKE_CELL_PX - inset * 2
+    );
+  });
+}
+
+function gameOverSnake() {
+  if (!snakeState) return;
+
+  if (snakeState.intervalId) {
+    clearInterval(snakeState.intervalId);
+    snakeState.intervalId = null;
+  }
+
+  const gameOverEl = document.getElementById("snake-gameover");
+  if (gameOverEl) {
+    gameOverEl.textContent = "Game over — score: " + snakeState.score;
+    gameOverEl.classList.remove("hidden");
+  }
+
+  setTimeout(closeSnakeOverlay, 1200);
+}
+
+function closeSnakeOverlay() {
+  if (snakeState && snakeState.intervalId) {
+    clearInterval(snakeState.intervalId);
+  }
+  if (snakeState && snakeState.keydownHandler) {
+    document.removeEventListener("keydown", snakeState.keydownHandler);
+  }
+  snakeState = null;
+
+  const overlay = document.getElementById("snake-overlay");
+  const toggleBtn = document.getElementById("snake-toggle");
+  const gameOverEl = document.getElementById("snake-gameover");
+  if (overlay) overlay.classList.add("hidden");
+  if (gameOverEl) gameOverEl.classList.add("hidden");
+  if (toggleBtn) {
+    toggleBtn.textContent = "Snake";
+    toggleBtn.classList.remove("is-active");
+  }
+  document.body.style.overflow = "";
+}
+
+function toggleSnakeGame() {
+  if (snakeState) {
+    closeSnakeOverlay();
+  } else {
+    startSnakeGame();
+  }
+}
