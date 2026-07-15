@@ -11,8 +11,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
 const translations = {
   status_text: {
-    en: "status: open to opportunities",
-    es: "estado: en búsqueda de oportunidades",
+    en: "Open to opportunities",
+    es: "Disponible para nuevas oportunidades",
   },
   job_title: {
     en: "DevOps Engineer — Cloud Infrastructure, CI/CD & Observability",
@@ -22,12 +22,11 @@ const translations = {
     en: "Benito Juárez, Mexico City, Mexico",
     es: "Benito Juárez, Ciudad de México, México",
   },
-  eyebrow_summary: { en: "/summary", es: "/resumen" },
+  eyebrow_summary: { en: "Profile", es: "Perfil" },
   summary_text: {
     en: "Bilingual (English/Spanish) DevOps & Site Reliability Engineer with 3+ years building and operating highly available cloud infrastructure on AWS, including infrastructure-as-code (Terraform), containerized workloads (Docker, Kubernetes), and CI/CD pipelines. Track record of improving reliability, observability, and incident response for production systems, while partnering with engineering teams to reduce operational overhead. Currently pursuing a degree in Data Science Engineering, bringing added context for supporting data and ML platform infrastructure. Seeking a DevOps Engineer (Data & AI Platform) role.",
     es: "Ingeniero DevOps y de Confiabilidad de Sitios (SRE) bilingüe (inglés/español) con más de 3 años construyendo y operando infraestructura en la nube de alta disponibilidad en AWS, incluyendo infraestructura como código (Terraform), cargas de trabajo en contenedores (Docker, Kubernetes) y pipelines de CI/CD. Historial comprobado de mejora en confiabilidad, observabilidad y respuesta a incidentes en sistemas de producción, colaborando con equipos de ingeniería para reducir la carga operativa. Actualmente cursando una licenciatura en Ingeniería en Ciencia de Datos, lo que aporta contexto adicional para dar soporte a infraestructura de datos y plataformas de ML. En búsqueda de un puesto como Ingeniero DevOps (Plataforma de Datos e IA).",
   },
-  eyebrow_metrics: { en: "/key_metrics", es: "/metricas_clave" },
   metric1_label: {
     en: "years in cloud infrastructure & DevOps",
     es: "años en infraestructura en la nube y DevOps",
@@ -44,7 +43,7 @@ const translations = {
     en: "roles spanning infra, SRE & support",
     es: "puestos en infraestructura, SRE y soporte",
   },
-  eyebrow_experience: { en: "/experience", es: "/experiencia" },
+  eyebrow_experience: { en: "Work Experience", es: "Experiencia Laboral" },
 
   job1_role: { en: "Performance Analyst", es: "Analista de Desempeño" },
   job1_org: {
@@ -143,7 +142,7 @@ const translations = {
     es: "Mantuve documentación precisa de los pasos de solución de problemas y sus resoluciones.",
   },
 
-  eyebrow_skills: { en: "/skills", es: "/habilidades" },
+  eyebrow_skills: { en: "Skills", es: "Habilidades" },
   skill1_header: { en: "Cloud & infra", es: "Nube e infraestructura" },
   skill2_header: { en: "Observability", es: "Observabilidad" },
   skill3_header: { en: "Reliability & process", es: "Confiabilidad y procesos" },
@@ -174,7 +173,7 @@ const translations = {
     es: "Colaboración Multifuncional",
   },
 
-  eyebrow_education: { en: "/education", es: "/educación" },
+  eyebrow_education: { en: "Education", es: "Educación" },
   edu1_role: {
     en: "Data Science Engineering",
     es: "Ingeniería en Ciencia de Datos",
@@ -198,8 +197,8 @@ const translations = {
   },
 
   eyebrow_certs: {
-    en: "/languages_and_certifications",
-    es: "/idiomas_y_certificaciones",
+    en: "Languages & Certifications",
+    es: "Idiomas y Certificaciones",
   },
   cert_tag1: {
     en: "Spanish — Bilingual Proficiency",
@@ -270,9 +269,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
 const SNAKE_CELL_PX = 22;
 const SNAKE_TICK_MS = 110;
-const SNAKE_COLOR = "#1fa98a";
-const SNAKE_HEAD_COLOR = "#14181c";
-const SNAKE_FOOD_COLOR = "#f2a93b";
+const SNAKE_COLOR = "#5c5750";
+const SNAKE_HEAD_COLOR = "#1c1b19";
+const SNAKE_FOOD_COLOR = "#a9895f";
 
 let snakeState = null;
 

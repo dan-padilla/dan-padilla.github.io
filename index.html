@@ -7,7 +7,7 @@
 <meta name="description" content="Résumé of Daniel Padilla, DevOps / Site Reliability Engineer." />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="icon" type="image/svg+xml" href="favicon.svg" />
 <link rel="icon" type="image/png" href="favicon.png" />
 <link rel="apple-touch-icon" href="apple-touch-icon.png" />
@@ -15,225 +15,239 @@
 </head>
 <body>
 
-  <div class="page">
-
-    <header class="header">
-      <div class="header-top">
-        <div class="status-line">
-          <span class="dot" aria-hidden="true"></span>
-          <span class="status-text" data-i18n="status_text">status: open to opportunities</span>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <div class="masthead-top">
+        <div aria-hidden="true">
+          <div class="status-pill">
+            <span class="dot" aria-hidden="true"></span>
+            <span class="status-text" data-i18n="status_text">Open to opportunities</span>
+          </div>
         </div>
 
-        <div class="lang-switch-wrap">
-          <span class="lang-label" data-lang-label="en">EN</span>
-          <button type="button" class="lang-switch" id="lang-switch" role="switch" aria-checked="false" aria-label="Switch site language between English and Spanish">
-            <span class="lang-switch-knob"></span>
-          </button>
-          <span class="lang-label" data-lang-label="es">ES</span>
+        <div class="masthead-controls">
+          <div class="lang-switch-wrap">
+            <span class="lang-label" data-lang-label="en">EN</span>
+            <button type="button" class="lang-switch" id="lang-switch" role="switch" aria-checked="false" aria-label="Switch site language between English and Spanish">
+              <span class="lang-switch-knob"></span>
+            </button>
+            <span class="lang-label" data-lang-label="es">ES</span>
+          </div>
         </div>
       </div>
 
-      <h1 class="name">Daniel Padilla</h1>
-      <p class="title" data-i18n="job_title">DevOps Engineer — Cloud Infrastructure, CI/CD &amp; Observability</p>
+      <h1 class="name">Daniel<br />Padilla</h1>
+      <p class="tagline" data-i18n="job_title">DevOps Engineer — Cloud Infrastructure, CI/CD &amp; Observability</p>
 
       <ul class="contact">
         <li><a href="mailto:padilla@duck.com">padilla@duck.com</a></li>
         <li><a href="https://linkedin.com/in/danedupadilla" target="_blank" rel="noopener">linkedin.com/in/danedupadilla</a></li>
         <li data-i18n="contact_location">Benito Juárez, Mexico City, Mexico</li>
       </ul>
-    </header>
+    </div>
+  </header>
 
-    <section class="section" id="summary">
-      <p class="eyebrow" data-i18n="eyebrow_summary">/summary</p>
-      <p class="summary-text" data-i18n="summary_text">
-        Bilingual (English/Spanish) DevOps &amp; Site Reliability Engineer with
-        3+ years building and operating highly available cloud infrastructure
-        on AWS, including infrastructure-as-code (Terraform), containerized
-        workloads (Docker, Kubernetes), and CI/CD pipelines. Track record of
-        improving reliability, observability, and incident response for
-        production systems, while partnering with engineering teams to
-        reduce operational overhead. Currently pursuing a degree in Data
-        Science Engineering, bringing added context for supporting data and
-        ML platform infrastructure. Seeking a DevOps Engineer (Data &amp; AI
-        Platform) role.
-      </p>
-    </section>
+  <div class="page">
+    <div class="resume-grid">
 
-    <section class="section" id="metrics">
-      <p class="eyebrow" data-i18n="eyebrow_metrics">/key_metrics</p>
-      <div class="metrics-grid">
-        <div class="metric">
-          <span class="metric-value">4+</span>
-          <span class="metric-label" data-i18n="metric1_label">years in cloud infrastructure &amp; DevOps</span>
-        </div>
-        <div class="metric">
-          <span class="metric-value">EN/ES</span>
-          <span class="metric-label" data-i18n="metric2_label">bilingual, cross-border collaboration</span>
-        </div>
-        <div class="metric">
-          <span class="metric-value">ITIL</span>
-          <span class="metric-label" data-i18n="metric3_label">certified in IT service management</span>
-        </div>
-        <div class="metric">
-          <span class="metric-value">5</span>
-          <span class="metric-label" data-i18n="metric4_label">roles spanning infra, SRE &amp; support</span>
-        </div>
-      </div>
-    </section>
+      <aside class="col-left">
 
-    <section class="section" id="experience">
-      <p class="eyebrow" data-i18n="eyebrow_experience">/experience</p>
+        <section class="section" id="education">
+          <h2 class="section-heading" data-i18n="eyebrow_education">Education</h2>
 
-      <article class="job">
-        <div class="job-head">
-          <div>
-            <h3 class="job-role" data-i18n="job1_role">Performance Analyst</h3>
-            <p class="job-org" data-i18n="job1_org">American Express — Mexico City, Mexico</p>
+          <div class="edu-item">
+            <h3 class="job-role" data-i18n="edu1_role">Ingeniería en Ciencia de Datos</h3>
+            <p class="job-org" data-i18n="edu1_org">Universidad Latinoamericana (ULA) — Mexico City, Mexico · SEP-accredited (RVOE), in progress</p>
+            <p class="job-dates" data-i18n="edu1_dates">May 2026 — present</p>
           </div>
-          <p class="job-dates" data-i18n="job1_dates">Nov 2025 — present</p>
-        </div>
-        <ul class="job-points">
-          <li data-i18n="job1_pt1">Monitor and analyze operational and performance metrics across business functions, identifying trends and flagging risks to leadership.</li>
-          <li data-i18n="job1_pt2">Build and maintain reporting dashboards that track KPIs and SLAs, supporting data-driven decisions across cross-functional teams.</li>
-          <li data-i18n="job1_pt3">Partner with cross-functional stakeholders to investigate performance variances and recommend process improvements.</li>
-          <li data-i18n="job1_pt4">Support continuous improvement initiatives aimed at increasing efficiency and service quality.</li>
-        </ul>
-      </article>
 
-      <article class="job">
-        <div class="job-head">
-          <div>
-            <h3 class="job-role" data-i18n="job2_role">Site Reliability Engineer</h3>
-            <p class="job-org">Euna Payments, Powered by CityBase — Chicago, IL</p>
+          <div class="edu-item">
+            <h3 class="job-role" data-i18n="edu2_role">Career Development Program</h3>
+            <p class="job-org" data-i18n="edu2_org">Year Up United — Chicago, IL · IT training, up to 31 ACE CREDIT college credits earned</p>
+            <p class="job-dates">Jan 2017 — Aug 2017</p>
           </div>
-          <p class="job-dates">Feb 2020 — Nov 2024</p>
-        </div>
-        <ul class="job-points">
-          <li data-i18n="job2_pt1">Designed, deployed, and maintained highly available AWS infrastructure (EC2, S3) using Terraform across environments supporting production payment platforms handling high-volume transaction traffic.</li>
-          <li data-i18n="job2_pt2">Deployed and operated containerized workloads with Docker and Kubernetes, standardizing deployment patterns across services.</li>
-          <li data-i18n="job2_pt3">Built and maintained CI/CD pipelines and Git-based workflows (GitHub), streamlining release processes and reducing deployment friction.</li>
-          <li data-i18n="job2_pt4">Implemented monitoring, logging, and observability using Grafana and OpenSearch, improving visibility into system performance and reducing mean time to resolution (MTTR).</li>
-          <li data-i18n="job2_pt5">Participated in on-call rotation and led incident response and post-incident reviews, strengthening system resilience and reducing recurring outages.</li>
-          <li data-i18n="job2_pt6">Automated recurring operational tasks through scripting, reducing manual effort and improving team efficiency.</li>
-        </ul>
-      </article>
 
-      <article class="job">
-        <div class="job-head">
-          <div>
-            <h3 class="job-role" data-i18n="job3_role">Tech Support Tier 2</h3>
-            <p class="job-org">Rate — Chicago, IL</p>
+          <div class="edu-item">
+            <h3 class="job-role" data-i18n="edu3_role">B.S. Computer Science (80 credits completed)</h3>
+            <p class="job-org">University of Wisconsin–Madison — Madison, WI</p>
+            <p class="job-dates">Jun 2010 — May 2013</p>
           </div>
-          <p class="job-dates">Aug 2019 — Feb 2020</p>
-        </div>
-        <ul class="job-points">
-          <li data-i18n="job3_pt1">Provided escalated technical support for hardware, software, and network issues, resolving complex tickets beyond Tier 1 scope.</li>
-          <li data-i18n="job3_pt2">Diagnosed recurring technical issues and documented solutions in the knowledge base to improve first-contact resolution.</li>
-          <li data-i18n="job3_pt3">Coordinated with vendors and internal teams to resolve infrastructure and connectivity issues.</li>
-        </ul>
-      </article>
+        </section>
 
-      <article class="job">
-        <div class="job-head">
-          <div>
-            <h3 class="job-role" data-i18n="job4_role">Information Technology Support Specialist</h3>
-            <p class="job-org">Uber — Chicago, IL</p>
+        <section class="section" id="skills">
+          <h2 class="section-heading" data-i18n="eyebrow_skills">Skills</h2>
+          <div class="skills-stack">
+            <div class="skill-group">
+              <h4 data-i18n="skill1_header">Cloud &amp; infra</h4>
+              <ul class="tags">
+                <li>AWS (EC2, S3)</li><li>Terraform / IaC</li><li>Docker</li><li>Kubernetes</li><li>Linux</li>
+              </ul>
+            </div>
+            <div class="skill-group">
+              <h4 data-i18n="skill2_header">Observability</h4>
+              <ul class="tags">
+                <li>Grafana</li><li>OpenSearch</li><li data-i18n="tag_perf_monitoring">Performance Monitoring &amp; Analysis</li>
+              </ul>
+            </div>
+            <div class="skill-group">
+              <h4 data-i18n="skill3_header">Reliability &amp; process</h4>
+              <ul class="tags">
+                <li data-i18n="tag_sre">Site Reliability Engineering</li><li data-i18n="tag_incident_mgmt">Incident &amp; Problem Management</li><li data-i18n="tag_rca">Root Cause Analysis</li><li>ITIL</li>
+              </ul>
+            </div>
+            <div class="skill-group">
+              <h4 data-i18n="skill4_header">Delivery &amp; collaboration</h4>
+              <ul class="tags">
+                <li>CI/CD Pipelines</li><li data-i18n="tag_git">Git-Based Workflows (GitHub)</li><li data-i18n="tag_automation">Automation &amp; Scripting</li><li data-i18n="tag_crossfunc">Cross-Functional Collaboration</li>
+              </ul>
+            </div>
           </div>
-          <p class="job-dates">Jun 2018 — Jul 2019</p>
-        </div>
-        <ul class="job-points">
-          <li data-i18n="job4_pt1">Delivered IT support to employees across hardware, software, and network systems in a fast-paced, high-volume environment.</li>
-          <li data-i18n="job4_pt2">Managed IT asset inventory, procurement, and deployment of laptops, mobile devices, and peripherals.</li>
-          <li data-i18n="job4_pt3">Configured, imaged, and maintained employee workstations, ensuring compliance with security standards.</li>
-        </ul>
-      </article>
+        </section>
 
-      <article class="job">
-        <div class="job-head">
-          <div>
-            <h3 class="job-role" data-i18n="job5_role">Service Desk Analyst</h3>
-            <p class="job-org">Relativity — Chicago, IL</p>
-          </div>
-          <p class="job-dates">Jul 2017 — Jun 2018</p>
-        </div>
-        <ul class="job-points">
-          <li data-i18n="job5_pt1">Delivered Tier 1 technical support to end users, logging and tracking incidents through ticketing systems.</li>
-          <li data-i18n="job5_pt2">Triaged and escalated complex issues to appropriate technical teams, maintaining SLA compliance.</li>
-          <li data-i18n="job5_pt3">Maintained accurate documentation of troubleshooting steps and resolutions.</li>
-        </ul>
-      </article>
-    </section>
-
-    <section class="section" id="skills">
-      <p class="eyebrow" data-i18n="eyebrow_skills">/skills</p>
-      <div class="skills-grid">
-        <div class="skill-group">
-          <h4 data-i18n="skill1_header">Cloud &amp; infra</h4>
+        <section class="section" id="certifications">
+          <h2 class="section-heading" data-i18n="eyebrow_certs">Languages &amp; Certifications</h2>
           <ul class="tags">
-            <li>AWS (EC2, S3)</li><li>Terraform / IaC</li><li>Docker</li><li>Kubernetes</li><li>Linux</li>
+            <li data-i18n="cert_tag1">Spanish — Bilingual Proficiency</li><li data-i18n="cert_tag2">ITIL Certified</li><li><button type="button" id="snake-toggle" class="snake-toggle-btn">Snake</button></li>
           </ul>
-        </div>
-        <div class="skill-group">
-          <h4 data-i18n="skill2_header">Observability</h4>
-          <ul class="tags">
-            <li>Grafana</li><li>OpenSearch</li><li data-i18n="tag_perf_monitoring">Performance Monitoring &amp; Analysis</li>
-          </ul>
-        </div>
-        <div class="skill-group">
-          <h4 data-i18n="skill3_header">Reliability &amp; process</h4>
-          <ul class="tags">
-            <li data-i18n="tag_sre">Site Reliability Engineering</li><li data-i18n="tag_incident_mgmt">Incident &amp; Problem Management</li><li data-i18n="tag_rca">Root Cause Analysis</li><li>ITIL</li>
-          </ul>
-        </div>
-        <div class="skill-group">
-          <h4 data-i18n="skill4_header">Delivery &amp; collaboration</h4>
-          <ul class="tags">
-            <li>CI/CD Pipelines</li><li data-i18n="tag_git">Git-Based Workflows (GitHub)</li><li data-i18n="tag_automation">Automation &amp; Scripting</li><li data-i18n="tag_crossfunc">Cross-Functional Collaboration</li>
-          </ul>
-        </div>
-      </div>
-    </section>
+        </section>
 
-    <section class="section" id="education">
-      <p class="eyebrow" data-i18n="eyebrow_education">/education</p>
+      </aside>
 
-      <div class="edu-item">
-        <div>
-          <h3 class="job-role" data-i18n="edu1_role">Ingeniería en Ciencia de Datos</h3>
-          <p class="job-org" data-i18n="edu1_org">Universidad Latinoamericana (ULA) — Mexico City, Mexico · SEP-accredited (RVOE), in progress</p>
-        </div>
-        <p class="job-dates" data-i18n="edu1_dates">May 2026 — present</p>
-      </div>
+      <main class="col-right">
 
-      <div class="edu-item" style="margin-top: 20px;">
-        <div>
-          <h3 class="job-role" data-i18n="edu2_role">Career Development Program</h3>
-          <p class="job-org" data-i18n="edu2_org">Year Up United — Chicago, IL · IT training, up to 31 ACE CREDIT college credits earned</p>
-        </div>
-        <p class="job-dates">Jan 2017 — Aug 2017</p>
-      </div>
+        <section class="section" id="summary">
+          <h2 class="section-heading" data-i18n="eyebrow_summary">Profile</h2>
+          <p class="summary-text" data-i18n="summary_text">
+            Bilingual (English/Spanish) DevOps &amp; Site Reliability Engineer with
+            3+ years building and operating highly available cloud infrastructure
+            on AWS, including infrastructure-as-code (Terraform), containerized
+            workloads (Docker, Kubernetes), and CI/CD pipelines. Track record of
+            improving reliability, observability, and incident response for
+            production systems, while partnering with engineering teams to
+            reduce operational overhead. Currently pursuing a degree in Data
+            Science Engineering, bringing added context for supporting data and
+            ML platform infrastructure. Seeking a DevOps Engineer (Data &amp; AI
+            Platform) role.
+          </p>
 
-      <div class="edu-item" style="margin-top: 20px;">
-        <div>
-          <h3 class="job-role" data-i18n="edu3_role">B.S. Computer Science (80 credits completed)</h3>
-          <p class="job-org">University of Wisconsin–Madison — Madison, WI</p>
-        </div>
-        <p class="job-dates">Jun 2010 — May 2013</p>
-      </div>
-    </section>
+          <div class="highlights-row">
+            <div class="highlight">
+              <span class="highlight-value">4+</span>
+              <span class="highlight-label" data-i18n="metric1_label">years in cloud infrastructure &amp; DevOps</span>
+            </div>
+            <div class="highlight">
+              <span class="highlight-value">EN/ES</span>
+              <span class="highlight-label" data-i18n="metric2_label">bilingual, cross-border collaboration</span>
+            </div>
+            <div class="highlight">
+              <span class="highlight-value">ITIL</span>
+              <span class="highlight-label" data-i18n="metric3_label">certified in IT service management</span>
+            </div>
+            <div class="highlight">
+              <span class="highlight-value">5</span>
+              <span class="highlight-label" data-i18n="metric4_label">roles spanning infra, SRE &amp; support</span>
+            </div>
+          </div>
+        </section>
 
-    <section class="section" id="certifications">
-      <p class="eyebrow" data-i18n="eyebrow_certs">/languages_and_certifications</p>
-      <ul class="tags" style="margin-top: 4px;">
-        <li data-i18n="cert_tag1">Spanish — Bilingual Proficiency</li><li data-i18n="cert_tag2">ITIL Certified</li><li><button type="button" id="snake-toggle" class="snake-toggle-btn">Snake</button></li>
-      </ul>
-    </section>
+        <section class="section" id="experience">
+          <h2 class="section-heading" data-i18n="eyebrow_experience">Work Experience</h2>
+
+          <article class="job">
+            <div class="job-head">
+              <div>
+                <h3 class="job-role" data-i18n="job1_role">Performance Analyst</h3>
+                <p class="job-org" data-i18n="job1_org">American Express — Mexico City, Mexico</p>
+              </div>
+              <p class="job-dates" data-i18n="job1_dates">Nov 2025 — present</p>
+            </div>
+            <ul class="job-points">
+              <li data-i18n="job1_pt1">Monitor and analyze operational and performance metrics across business functions, identifying trends and flagging risks to leadership.</li>
+              <li data-i18n="job1_pt2">Build and maintain reporting dashboards that track KPIs and SLAs, supporting data-driven decisions across cross-functional teams.</li>
+              <li data-i18n="job1_pt3">Partner with cross-functional stakeholders to investigate performance variances and recommend process improvements.</li>
+              <li data-i18n="job1_pt4">Support continuous improvement initiatives aimed at increasing efficiency and service quality.</li>
+            </ul>
+          </article>
+
+          <article class="job">
+            <div class="job-head">
+              <div>
+                <h3 class="job-role" data-i18n="job2_role">Site Reliability Engineer</h3>
+                <p class="job-org">Euna Payments, Powered by CityBase — Chicago, IL</p>
+              </div>
+              <p class="job-dates">Feb 2020 — Nov 2024</p>
+            </div>
+            <ul class="job-points">
+              <li data-i18n="job2_pt1">Designed, deployed, and maintained highly available AWS infrastructure (EC2, S3) using Terraform across environments supporting production payment platforms handling high-volume transaction traffic.</li>
+              <li data-i18n="job2_pt2">Deployed and operated containerized workloads with Docker and Kubernetes, standardizing deployment patterns across services.</li>
+              <li data-i18n="job2_pt3">Built and maintained CI/CD pipelines and Git-based workflows (GitHub), streamlining release processes and reducing deployment friction.</li>
+              <li data-i18n="job2_pt4">Implemented monitoring, logging, and observability using Grafana and OpenSearch, improving visibility into system performance and reducing mean time to resolution (MTTR).</li>
+              <li data-i18n="job2_pt5">Participated in on-call rotation and led incident response and post-incident reviews, strengthening system resilience and reducing recurring outages.</li>
+              <li data-i18n="job2_pt6">Automated recurring operational tasks through scripting, reducing manual effort and improving team efficiency.</li>
+            </ul>
+          </article>
+
+          <article class="job">
+            <div class="job-head">
+              <div>
+                <h3 class="job-role" data-i18n="job3_role">Tech Support Tier 2</h3>
+                <p class="job-org">Rate — Chicago, IL</p>
+              </div>
+              <p class="job-dates">Aug 2019 — Feb 2020</p>
+            </div>
+            <ul class="job-points">
+              <li data-i18n="job3_pt1">Provided escalated technical support for hardware, software, and network issues, resolving complex tickets beyond Tier 1 scope.</li>
+              <li data-i18n="job3_pt2">Diagnosed recurring technical issues and documented solutions in the knowledge base to improve first-contact resolution.</li>
+              <li data-i18n="job3_pt3">Coordinated with vendors and internal teams to resolve infrastructure and connectivity issues.</li>
+            </ul>
+          </article>
+
+          <article class="job">
+            <div class="job-head">
+              <div>
+                <h3 class="job-role" data-i18n="job4_role">Information Technology Support Specialist</h3>
+                <p class="job-org">Uber — Chicago, IL</p>
+              </div>
+              <p class="job-dates">Jun 2018 — Jul 2019</p>
+            </div>
+            <ul class="job-points">
+              <li data-i18n="job4_pt1">Delivered IT support to employees across hardware, software, and network systems in a fast-paced, high-volume environment.</li>
+              <li data-i18n="job4_pt2">Managed IT asset inventory, procurement, and deployment of laptops, mobile devices, and peripherals.</li>
+              <li data-i18n="job4_pt3">Configured, imaged, and maintained employee workstations, ensuring compliance with security standards.</li>
+            </ul>
+          </article>
+
+          <article class="job">
+            <div class="job-head">
+              <div>
+                <h3 class="job-role" data-i18n="job5_role">Service Desk Analyst</h3>
+                <p class="job-org">Relativity — Chicago, IL</p>
+              </div>
+              <p class="job-dates">Jul 2017 — Jun 2018</p>
+            </div>
+            <ul class="job-points">
+              <li data-i18n="job5_pt1">Delivered Tier 1 technical support to end users, logging and tracking incidents through ticketing systems.</li>
+              <li data-i18n="job5_pt2">Triaged and escalated complex issues to appropriate technical teams, maintaining SLA compliance.</li>
+              <li data-i18n="job5_pt3">Maintained accurate documentation of troubleshooting steps and resolutions.</li>
+            </ul>
+          </article>
+        </section>
+
+      </main>
+
+    </div>
 
     <div id="snake-overlay" class="snake-overlay hidden">
       <canvas id="snake-canvas"></canvas>
       <div class="snake-hud">
         <span class="snake-score">Score: <span id="snake-score">0</span></span>
-        <span class="snake-hint">arrow keys to move · click "Stop" to end</span>
+        <span class="snake-hint">arrow keys or swipe to move · click "Stop" to end</span>
+      </div>
+      <div class="snake-dpad" aria-hidden="true">
+        <button type="button" class="dpad-btn dpad-up" data-dir="up" aria-label="Move up">▲</button>
+        <button type="button" class="dpad-btn dpad-left" data-dir="left" aria-label="Move left">◀</button>
+        <button type="button" class="dpad-btn dpad-right" data-dir="right" aria-label="Move right">▶</button>
+        <button type="button" class="dpad-btn dpad-down" data-dir="down" aria-label="Move down">▼</button>
       </div>
       <div id="snake-gameover" class="snake-gameover hidden">Game over</div>
     </div>
@@ -241,7 +255,6 @@
     <footer class="footer">
       <p><span data-i18n="footer_pre">Last deployed</span> <span id="deploy-date"></span> <span data-i18n="footer_post">· built with plain HTML/CSS, no framework required.</span></p>
     </footer>
-
   </div>
 
   <script src="script.js"></script>
